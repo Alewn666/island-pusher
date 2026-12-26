@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IslandPusher · 超级岛定时推送</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🏝️ IslandPusher <span>超级岛定时推送</span></div>
+  <div class="right">
+    <span class="badge" id="conn">● 已连接</span>
+    <a href="/logout" class="btn ghost">退出</a>
+  </div>
+</header>
+
+<main>
+  <div class="stats">
+    <div class="stat"><div class="n" id="st-devices">{{ devices|length }}</div><div class="l">已注册设备</div></div>
+    <div class="stat"><div class="n" id="st-msgs">{{ messages|length }}</div><div class="l">消息模板</div></div>
+    <div class="stat"><div class="n" id="st-tasks">{{ tasks|length }}</div><div class="l">定时任务</div></div>
+    <div class="stat"><div class="n" id="st-sent">-</div><div class="l">已送达</div></div>
+  </div>
+
+  <div class="grid">
+    <!-- 设备 -->
+    <section class="card">
+      <div class="card-h"><h2>📱 设备</h2><span class="hint">在 App 设置里填服务端地址与同一 token 即注册</span></div>
+      <div id="dev-list"></div>
+    </section>
+
+    <!-- 消息模板 -->
+    <section class="card">
+      <div class="card-h"><h2>✉️ 消息模板</h2><button class="btn sm" onclick="openMsg()">＋ 新建</button></div>
+      <div id="msg-list"></div>
+    </section>
+
+    <!-- 定时任务 -->
+    <section class="card wide">
+      <div class="card-h"><h2>⏰ 定时任务</h2><button class="btn sm" onclick="openTask()">＋ 新建任务</button></div>
+      <div id="task-list"></div>
+    </section>
+
+    <!-- OTA 更新 -->
+    <section class="card wide">
+      <div class="card-h"><h2>🚀 OTA 更新</h2><span class="hint">上传新 APK 即发布，客户端会自动检测并提示升级</span></div>
+      <div class="ota-up">
+        <input type="file" id="ota-file" accept=".apk">
+        <input id="ota-notes" placeholder="更新说明（可选，会显示在 App 更新提示里）">
+        <button class="btn sm" onclick="uploadOta()">上传并发布</button>
+      </div>
+      <div id="ota-list"></div>
+    </section>
+  </div>
+</main>
+
+<!-- 消息弹窗 -->
+<div class="modal" id="msg-modal">
+  <div class="panel">
+    <div class="ph"><h3 id="msg-title-h">新建消息</h3><span class="x" onclick="closeM('msg-modal')">×</span></div>
+    <input type="hidden" id="m-id">
+    <label>标题（岛摘要主文案）</label>
+    <input id="m-title" placeholder="例如：外卖已送达">
+    <label>正文（展开态内容）</label>
+    <textarea id="m-content" rows="3" placeholder="例如：您的订单已放到门口，请注意查收"></textarea>
+    <label>图标名（可选，App 内置）</label>
+    <input id="m-icon" placeholder="留空用默认图标">
+    <div class="two">
+      <div><label>通知消失(分钟)</label><input id="m-timeout" type="number" value="60"></div>
+      <div><label>岛消失(秒)</label><input id="m-island-timeout" type="number" value="60"></div>
+    </div>
+    <div class="acts"><button class="btn ghost" onclick="closeM('msg-modal')">取消</button><button class="btn" onclick="saveMsg()">保存</button></div>
+  </div>
+</div>
+
+<!-- 任务弹窗 -->
+<div class="modal" id="task-modal">
+  <div class="panel">
+    <div class="ph"><h3 id="task-title-h">新建任务</h3><span class="x" onclick="closeM('task-modal')">×</span></div>
+    <input type="hidden" id="t-id">
+    <label>任务名称</label>
+    <input id="t-name" placeholder="例如：每天喝水提醒">
+    <label>消息模板</label>
+    <select id="t-msg"></select>
+    <label>目标设备</label>
+    <select id="t-device"><option value="*">全部设备</option></select>
+    <label>重复方式</label>
+    <select id="t-kind" onchange="kindChange()">
+      <option value="once">一次性（指定时间）</option>
+      <option value="daily">每天</option>
+      <option value="weekly">每周</option>
+      <option value="interval">每隔 N 分钟</option>
+      <option value="cron">Cron 表达式</option>
+    </select>
+    <div id="t-extra"></div>
+    <div class="acts"><button class="btn ghost" onclick="closeM('task-modal')">取消</button><button class="btn" onclick="saveTask()">保存</button></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body></html>

@@ -1,0 +1,20 @@
+services:
+  island-pusher:
+    build: ./server
+    image: island-pusher:latest
+    container_name: island-pusher
+    restart: unless-stopped
+    ports:
+      - "18080:8080"
+    environment:
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASS: ${ADMIN_PASS:-admin123}
+      ISLAND_SECRET: ${ISLAND_SECRET:-change-this-secret}
+      TZ: Asia/Shanghai
+    volumes:
+      - ./server/data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

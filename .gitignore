@@ -1,0 +1,8 @@
+
+# 本地构建/签名文件
+local.properties
+keystore/
+*.jks
+*.keystore
+build/
+.gradle/

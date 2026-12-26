@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">IslandPusher</string>
+  <string-array name="island_modes">
+    <item>媒体岛（推荐，无需白名单）</item>
+    <item>官方焦点通知（需小米 APP_ID/白名单）</item>
+  </string-array>
+</resources>

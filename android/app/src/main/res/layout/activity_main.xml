@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#0E1116">
+  <LinearLayout android:orientation="vertical" android:padding="20dp"
+      android:layout_width="match_parent" android:layout_height="wrap_content">
+
+    <TextView android:text="🏝️ IslandPusher" android:textSize="22sp" android:textStyle="bold"
+        android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <TextView android:text="超级岛定时推送 · 客户端" android:textSize="13sp"
+        android:textColor="#8B949E" android:layout_marginTop="2dp"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+    <TextView android:id="@+id/tvStatus" android:text="○ 服务未运行"
+        android:textSize="14sp" android:textColor="#E3B341"
+        android:layout_marginTop="18dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+    <TextView android:text="服务端地址" android:textColor="#B1BAC4" android:textSize="13sp"
+        android:layout_marginTop="18dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <EditText android:id="@+id/edServer" android:hint="http://192.168.1.100:18080"
+        android:inputType="textUri" android:textColor="#E8EAED" android:textColorHint="#6E7681"
+        android:background="#181D24" android:padding="12dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <TextView android:text="设备 Token（与后台显示的一致）" android:textColor="#B1BAC4" android:textSize="13sp"
+        android:layout_marginTop="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <EditText android:id="@+id/edToken" android:inputType="text"
+        android:textColor="#E8EAED" android:background="#181D24" android:padding="12dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <TextView android:text="轮询间隔（秒，最小 10）" android:textColor="#B1BAC4" android:textSize="13sp"
+        android:layout_marginTop="14dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <EditText android:id="@+id/edInterval" android:inputType="number" android:text="30"
+        android:textColor="#E8EAED" android:background="#181D24" android:padding="12dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <Button android:id="@+id/btnSave" android:text="保存并启动接收"
+        android:backgroundTint="#FF6900" android:textColor="#FFFFFF"
+        android:layout_marginTop="20dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <LinearLayout android:orientation="horizontal" android:layout_marginTop="10dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+      <Button android:id="@+id/btnTest" android:text="测试上岛" android:layout_weight="1"
+          android:backgroundTint="#232A33" android:textColor="#E8EAED"
+          android:layout_width="0dp" android:layout_height="wrap_content"/>
+      <Button android:id="@+id/btnPerm" android:text="通知权限" android:layout_weight="1"
+          android:backgroundTint="#232A33" android:textColor="#E8EAED"
+          android:layout_marginLeft="8dp" android:layout_width="0dp" android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+    <TextView android:id="@+id/tvVersion" android:text="当前版本"
+        android:textColor="#8B949E" android:textSize="12sp"
+        android:layout_marginTop="18dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+    <Button android:id="@+id/btnUpdate" android:text="检查更新"
+        android:backgroundTint="#1F6FEB" android:textColor="#FFFFFF"
+        android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <TextView android:text="上岛方式" android:textColor="#B1BAC4" android:textSize="13sp"
+        android:layout_marginTop="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    <Spinner android:id="@+id/spIslandMode" android:entries="@array/island_modes"
+        android:background="#181D24" android:layout_marginTop="4dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <TextView android:id="@+id/tvAbility" android:text=""
+        android:textSize="12sp" android:textColor="#8B949E" android:lineSpacingExtra="4dp"
+        android:background="#181D24" android:padding="14dp" android:layout_marginTop="20dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+  </LinearLayout>
+</ScrollView>
